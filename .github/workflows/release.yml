@@ -86,7 +86,7 @@ jobs:
           $dir = "rubrica-$version-portable-x64"
           New-Item -ItemType Directory -Path $dir | Out-Null
           Copy-Item "src-tauri/target/release/rubrica.exe" "$dir/Rubrica.exe"
-          Copy-Item "src-tauri/target/release/pdfium.dll" "$dir/pdfium.dll"
+          Copy-Item "src-tauri/pdfium/bin/pdfium.dll" "$dir/pdfium.dll"
           New-Item -ItemType File -Path "$dir/portable.txt" | Out-Null
           Compress-Archive -Path $dir -DestinationPath "$dir.zip"
 
