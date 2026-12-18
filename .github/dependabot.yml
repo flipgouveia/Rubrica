@@ -7,6 +7,12 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # The npm Tauri packages must stay on the same major/minor as the Rust crates
+      # (`tauri build` refuses mismatches). Dependabot cannot bump both ecosystems in one PR,
+      # so minor/major Tauri updates are done by hand, together. Patch updates still flow.
+      - dependency-name: "@tauri-apps/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: /src-tauri
@@ -15,6 +21,18 @@ updates:
     groups:
       cargo-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # pdfium-render is pinned together with the bundled src-tauri/pdfium/bin/pdfium.dll: newer
+      # releases look up symbols that the DLL does not export (LoadLibraryError 127 at startup).
+      # Update both at once, by hand.
+      - dependency-name: "pdfium-render"
+      # See the npm note above: the Rust Tauri crates move together with @tauri-apps/*.
+      - dependency-name: "tauri"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "tauri-build"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "tauri-plugin-*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
