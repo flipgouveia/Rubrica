@@ -5,6 +5,45 @@ All notable changes to Rubrica are documented in this file. Format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+Navigation and loading polish, plus clearer publisher details in the Windows installer.
+
+### Added
+
+- **Back and forward through your views.** Rubrica now remembers where you have been (Home, a
+  document, Settings), and the mouse's side buttons step back and forward through that history.
+  The side buttons no longer trigger the webview's own navigation, which did nothing.
+- **"Back to document" on Home.** While documents are open, the Home screen shows a button that
+  returns to them. The tab bar is hidden on Home, so there was no way back before.
+- **An "Opening document" overlay.** Opening a heavy PDF now shows a full-window message with a
+  spinner and the file name, instead of leaving the app looking frozen. Opening the same file
+  twice at once shares a single request.
+- **A single "Rendering pages" wheel.** Pages that are still being drawn used to be flat grey
+  tiles. Each document now shows one wheel that fades in only if rendering takes more than a
+  moment, so quick renders and zoom changes never flash it. It respects the system's "reduce
+  motion" setting.
+- **Publisher details in the installer.** The installer now carries a publisher, copyright
+  notice and description, and the crate metadata links to the repository. This does not remove
+  the SmartScreen "unknown publisher" warning, which needs code signing.
+
+### Changed
+
+- **Opening a file that is already open focuses its tab** instead of opening a second copy of the
+  same document.
+
+### Fixed
+
+- **The portable version keeps its browser cache in its own folder.** The WebView2 cache (about
+  8 MB) used to land in `%LOCALAPPDATA%\app.rubrica.desktop` even in portable mode; it now stays
+  in `data\WebView2` next to the executable.
+
+### Documentation
+
+- The README has new screenshots of the current app and the new icon, and `CONTRIBUTING.md`
+  holds the developer documentation.
+- New release checklist in `docs/RELEASE-CHECKLIST.md`.
+
 ## [0.1.0] - 2026-10-30
 
 First public release. Available as a Windows installer and as a portable `.zip` that runs from
@@ -208,5 +247,6 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - The Windows installer is not Authenticode-signed, so SmartScreen shows a first-run warning
   (see `docs/INSTALL.md`).
 
-[Unreleased]: https://github.com/flipgouveia/Rubrica/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/flipgouveia/Rubrica/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/flipgouveia/Rubrica/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/flipgouveia/Rubrica/releases/tag/v0.1.0
