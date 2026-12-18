@@ -5,34 +5,34 @@ an installer and a portable `.zip`. Both are the same app; pick whichever fits.
 
 ## Installer (`Rubrica_<version>_x64-setup.exe`)
 
-Double-click it and follow the wizard — pick a language, click through. It installs
+Double-click it and follow the wizard: pick a language, click through. It installs
 **per-user, with no administrator prompt** (into `%LOCALAPPDATA%\Rubrica`), adds a Start Menu
 shortcut, and registers Rubrica as a PDF viewer/editor you can pick from "Open with" (see
-[File association](#file-association) below — it never changes your current default PDF app on
+[File association](#file-association) below, it never changes your current default PDF app on
 its own).
 
 Uninstalling (Settings → Apps, or the Start Menu entry) removes the app and its Start Menu
-shortcut. It leaves every PDF you ever opened exactly where it was — Rubrica never copies or
+shortcut. It leaves every PDF you ever opened exactly where it was, Rubrica never copies or
 moves your documents. A checkbox on the uninstall screen additionally offers to delete Rubrica's
 own local data (`%APPDATA%\Rubrica`: your recent-files list and preferences); leave it unchecked
 to keep that data for a future reinstall.
 
 ## Portable (`rubrica-<version>-portable-x64.zip`)
 
-Unzip it anywhere — a USB drive, a network share, a folder with no install step at all — and run
+Unzip it anywhere (a USB drive, a network share, a folder with no install step at all) and run
 `Rubrica.exe`. The presence of the `portable.txt` file next to the exe is what makes it portable:
 Rubrica keeps its recent-files list, preferences, crash-recovery data and its built-in browser
 cache in a `data\` folder it creates right there next to the exe, instead of your Windows profile.
 Delete the whole folder and nothing of Rubrica is left on the machine except an empty
 `%LOCALAPPDATA%\app.rubrica.desktop` folder that is created on every launch.
 
-The portable build never checks for updates and has no updater UI at all — grab a new `.zip` from
+The portable build never checks for updates and has no updater UI at all, grab a new `.zip` from
 Releases when you want to upgrade, and copy your `data\` folder over if you want to keep your
 recents/preferences.
 
 ## File association
 
-Windows never lets an installer silently take over what opens your PDFs — only you choose a
+Windows never lets an installer silently take over what opens your PDFs, only you choose a
 default, in Settings → Apps → Default apps. Installing Rubrica makes it available as a choice
 there and in any file's right-click **Open with**, but your existing default PDF viewer (if any)
 is untouched. To make Rubrica the default:
@@ -46,9 +46,9 @@ instead of a second copy of the app.
 
 ## Updates
 
-Rubrica checks GitHub Releases for a newer version on startup (once — this can be turned off in
+Rubrica checks GitHub Releases for a newer version on startup (once; this can be turned off in
 Settings; the portable build never checks at all, see above). If one is available, a small notice
-appears with an **Install and restart** button — nothing downloads or installs until you click
+appears with an **Install and restart** button, nothing downloads or installs until you click
 it. Update packages are signed (see [Update signing](#update-signing-maintainers) below); Rubrica
 verifies that signature before installing anything.
 
@@ -69,7 +69,7 @@ file is exactly what was published and wasn't corrupted or swapped on the way to
    (upper/lower case doesn't matter). They must be identical.
 
 Releases are also built by this repository's GitHub Actions and carry a signed "build
-provenance" attestation — proof that the file came out of this repo's automated build. If you
+provenance" attestation, proof that the file came out of this repo's automated build. If you
 have the [GitHub CLI](https://cli.github.com/), you can check it:
 
 ```powershell
@@ -88,7 +88,7 @@ To continue: click **More info**, then **Run anyway**.
 Is it safe? If the SHA-256 checksum of your download matches `SHA256SUMS.txt` (see
 [Verifying your download](#verifying-your-download)) and you got it from this project's Releases
 page, then it is the exact file the project built. If the checksum does *not* match, don't run
-it — download it again, and report it if it keeps happening.
+it. Download it again, and report it if it keeps happening.
 
 ---
 ## Update signing (maintainers)
@@ -105,14 +105,14 @@ pnpm tauri signer generate -w .secrets/rubrica-updater.key
   (safe to commit, that's the point of a public key).
 - The **private** key and its password are stored as GitHub Actions secrets, which
   `.github/workflows/release.yml` reads:
-  - `TAURI_SIGNING_PRIVATE_KEY` — the full contents of `rubrica-updater.key`.
-  - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` — the key's password.
+  - `TAURI_SIGNING_PRIVATE_KEY`: the full contents of `rubrica-updater.key`.
+  - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: the key's password.
   Update them with `gh secret set <NAME> -R flipgouveia/Rubrica < file`.
 
 **Back up `.secrets/` somewhere safe and offline** (password manager, encrypted USB drive).
 GitHub secrets can't be read back. If the private key or its password is lost, every installed
 copy of Rubrica can no longer auto-update: a new keypair means a new `pubkey`, and nobody on the
-old key can verify updates signed with it — they'd have to reinstall manually once.
+old key can verify updates signed with it, they'd have to reinstall manually once.
 
 Release tags (`v*`) are protected by a repository ruleset: only repository admins can create,
 move or delete them, so only the owner can trigger a release build.
@@ -126,5 +126,5 @@ move or delete them, so only the owner can trigger a release build.
    attached (plus `latest.json`) and auto-generated notes. `ci.yml`'s own debug
    bundle (built on every push, unsigned, unrelated to this) is not involved.
 4. Edit the draft's notes if you want, then click **Publish release**. Only then does
-   `releases/latest/download/latest.json` — the URL every installed copy of Rubrica polls — start
+   `releases/latest/download/latest.json` (the URL every installed copy of Rubrica polls) start
    pointing at it; existing installs pick it up on their next startup check.

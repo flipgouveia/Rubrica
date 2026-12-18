@@ -1,12 +1,13 @@
 [package]
 name = "rubrica"
-version = "0.1.0"
-description = "Rubrica — local-first PDF editor"
+version = "0.2.0"
+description = "Rubrica: local-first PDF editor"
 authors = ["Rubrica contributors"]
+homepage = "https://github.com/flipgouveia/Rubrica"
 edition = "2021"
 rust-version = "1.77.2"
 license = "MIT"
-repository = ""
+repository = "https://github.com/flipgouveia/Rubrica"
 default-run = "rubrica"
 
 [lib]

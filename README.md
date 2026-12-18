@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/icon.png" alt="Rubrica" width="128" height="128">
+  <img src="images/icon.png" alt="Rubrica logo: two white pages on a red rounded square" width="128" height="128">
 </p>
 
 <h1 align="center">Rubrica</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/flipgouveia/Rubrica/releases/latest"><strong>⬇ Download for Windows</strong></a>
+  <a href="https://github.com/flipgouveia/Rubrica/releases/latest"><strong>Download for Windows</strong></a>
   &nbsp;·&nbsp;
   <a href="docs/INSTALL.md">Installation guide</a>
   &nbsp;·&nbsp;
@@ -21,6 +21,22 @@
   <img src="docs/screenshots/search-proximity.png" alt="Rubrica showing a proximity search: three words found close together on a page, highlighted in different colors, with results grouped by chapter on the right">
 </p>
 
+## A quick look
+
+Rubrica is shown here in its Portuguese interface; it also comes in English. These are screenshots
+of the real app.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home.png" alt="Rubrica's Home screen: open a PDF, a list of recent documents and a Back to document button"><br><sub><b>Home.</b> Open a PDF, pick up a recent one or jump back to your open documents.</sub></td>
+    <td width="50%"><img src="docs/screenshots/viewer-outline.png" alt="A PDF open in Rubrica with the document's table of contents on the left and the toolbar on top"><br><sub><b>Reading.</b> Thumbnails, the document's table of contents, tabs and a toolbar with every tool.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/pages-tool.png" alt="The Pages tool: rotate, delete, insert a blank page or pages from another file, with page thumbnails"><br><sub><b>Pages.</b> Reorder, rotate, delete and insert pages, or merge in another PDF.</sub></td>
+    <td width="50%"><img src="docs/screenshots/settings.png" alt="Rubrica's Settings screen: language, theme, accent color, night reading mode and backups"><br><sub><b>Settings.</b> Language, theme, accent color, night reading mode and backups.</sub></td>
+  </tr>
+</table>
+
 ## Why Rubrica?
 
 - **Free and open source.** No trial, no watermark, no "upgrade to save".
@@ -29,7 +45,9 @@
 - **Your PDF stays a normal PDF.** Everything you do (highlights, notes, edits, new pages) is
   saved inside the file in the standard PDF format, so it looks the same in Acrobat, in your
   browser and on your phone.
-- **Fast, even with big files.** A 500-page document scrolls as smoothly as a 5-page one.
+- **Built for big files.** Pages are drawn in tiles, so a large document opens and scrolls
+  without loading everything at once. Very heavy pages can still take a moment to appear, and a
+  progress indicator shows while they render.
 - **Never lose work.** Undo and redo for everything, and if Rubrica or your PC crashes, your
   unsaved changes are offered back the next time you open the file.
 - **In English and Portuguese.**
@@ -86,20 +104,45 @@ and back. Click a line of text, type, done.
   - **Redact** actually *removes* the text and images under the area you mark, so nothing
     sensitive survives in the saved file.
 
-## Install
+## Download and install
 
 1. Go to the [latest release](https://github.com/flipgouveia/Rubrica/releases/latest).
-2. Download **`Rubrica_<version>_x64-setup.exe`** (installer) or the **portable `.zip`** (no
-   installation needed; it runs from any folder or USB drive).
+2. Download **`Rubrica_<version>_x64-setup.exe`** (installer) or **`rubrica-<version>-portable-x64.zip`**
+   (portable: no installation, runs from any folder or USB drive).
 3. Run it. No administrator rights needed.
 
-**About the "Windows protected your PC" warning:** Rubrica's installer isn't code-signed yet, so
-Windows may show this on first run. Click **More info → Run anyway**. Every release publishes
-SHA-256 checksums and a build certificate so you can confirm your download is exactly what this
-project built. The [installation guide](docs/INSTALL.md) shows how.
+Rubrica needs **Windows 10 or 11** (64-bit). The installed version checks GitHub for updates
+once on startup and asks before installing anything; the portable version never connects to the
+internet. The [installation guide](docs/INSTALL.md) has the details, including how to make Rubrica
+your default PDF app.
 
-Rubrica needs **Windows 10 or 11** (64-bit). The installed version checks for updates on startup;
-the portable version never connects to the internet.
+### Windows says "unknown publisher". Is it safe?
+
+The first time you run the installer, Windows SmartScreen may show a blue **"Windows protected
+your PC"** screen. That happens because Rubrica's installer is **not code-signed yet**: a
+signing certificate costs money and Rubrica is a free, independent project. It does not mean the
+file is unsafe, only that Windows hasn't seen it enough to vouch for the publisher. Getting a
+free open-source signing certificate is planned, and this note will go away when it happens.
+
+To continue, click **More info**, then **Run anyway**. If you'd rather check first, verify the
+download as described below.
+
+### Verify your download
+
+Every release includes a `SHA256SUMS.txt` file and a signed build attestation, so you can confirm
+the file is exactly what this repository's automated build produced.
+
+```powershell
+# 1. Compare the hash with the matching line in SHA256SUMS.txt
+Get-FileHash .\Rubrica_<version>_x64-setup.exe -Algorithm SHA256
+
+# 2. Optional, needs the GitHub CLI: check the build provenance
+gh attestation verify .\Rubrica_<version>_x64-setup.exe -R flipgouveia/Rubrica
+```
+
+If the hash doesn't match, don't run the file: download it again and
+[tell us](https://github.com/flipgouveia/Rubrica/issues) if it keeps happening. You can always
+inspect or build the source yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Good to know (current limitations)
 
