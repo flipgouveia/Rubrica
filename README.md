@@ -45,7 +45,9 @@ of the real app.
 - **Your PDF stays a normal PDF.** Everything you do (highlights, notes, edits, new pages) is
   saved inside the file in the standard PDF format, so it looks the same in Acrobat, in your
   browser and on your phone.
-- **Fast, even with big files.** A 500-page document scrolls as smoothly as a 5-page one.
+- **Built for big files.** Pages are drawn in tiles, so a large document opens and scrolls
+  without loading everything at once. Very heavy pages can still take a moment to appear, and a
+  progress indicator shows while they render.
 - **Never lose work.** Undo and redo for everything, and if Rubrica or your PC crashes, your
   unsaved changes are offered back the next time you open the file.
 - **In English and Portuguese.**

@@ -56,7 +56,7 @@ this release.
   words: each result is a zone of the document where all of them appear within a window you
   choose (500 characters by default). `"exact phrase"` counts as one term and `-word` excludes
   zones that contain it. Zones can run onto the next page, the most compact ones are listed first,
-  and every term gets its own highlight color — editable from the panel or Settings → Search.
+  and every term gets its own highlight color, editable from the panel or Settings → Search.
 - **Search in part of the document.** Search the whole document, the current chapter, any
   chapter or sub-chapter picked from the PDF's outline, or a page range.
 - **Accent-insensitive search, on by default.** "acao" finds "ação" and the other way round;
@@ -111,7 +111,7 @@ this release.
 
 - **The viewer now actually shows the document.** Since the first build, every page tile and
   thumbnail was requested as a literal `rubrica-tile://` / `rubrica-thumb://` URL, which the
-  Windows webview has no handler for — so the main viewer showed broken-image icons in place of
+  Windows webview has no handler for, so the main viewer showed broken-image icons in place of
   pages and the thumbnail rail showed empty frames. URLs are now built in the form Tauri routes
   on each platform (`http://rubrica-tile.localhost/...` on Windows). A real-engine e2e spec now
   asserts that tiles and thumbnails decode and contain page content, so this can't regress
@@ -120,7 +120,7 @@ this release.
 - **Opening and saving no longer require typing a file path by hand.** The app shipped without
   `tauri-plugin-dialog` registered, so there was no way to reach an OS file dialog: "Open" was a
   text box you pasted a path into, and "Save As" was another one. Both now open the real Windows
-  file browser, filtered to PDFs — Save As starting in the document's own folder. A failed
+  file browser, filtered to PDFs, Save As starting in the document's own folder. A failed
   Save As also reports why instead of closing as though it had worked.
 
 ### Changed
@@ -129,7 +129,7 @@ this release.
   panel).
 
 - **The toolbar now has separate Open, Save, and Print buttons.** Save and Save As used to live
-  inside a folder-open icon, which offered no way to open a document at all — so there was no
+  inside a folder-open icon, which offered no way to open a document at all, so there was no
   visible way to save, and opening a second file meant going back to the Home screen. The
   folder-open icon now only opens (native browser, plus your recent documents inline), a save
   icon holds Save and Save As, and Print has its own button.
@@ -137,7 +137,7 @@ this release.
   vendored PDFium library corrupts/segfaults when called from more than one OS thread, even when
   serialized. With real page rendering now happening, opening/editing/rendering/saving could touch
   it from several threads at once; the document registry is now an actor that funnels every PDFium
-  call — rendering, editing, saving, opening, closing, and library init — onto one thread, removing
+  call (rendering, editing, saving, opening, closing, and library init) onto one thread, removing
   that latent crash risk. No user-visible behavior change.
 
 ## Initial build (2026-09-15, not published)
@@ -147,9 +147,9 @@ edit it, save it back where it was, with no server, account, subscription, or te
 
 ### Viewer
 
-- Open PDFs and scroll them, however long the document — page content is served in tiles so only
+- Open PDFs and scroll them, however long the document, page content is served in tiles so only
   the pages you're actually looking at need to be rendered. **Known issue:** real page tiles
-  currently fail to render in the packaged app (see "Known limitations" below) — this is being
+  currently fail to render in the packaged app (see "Known limitations" below), this is being
   actively investigated and is release-blocking until fixed.
 - Zoom continuously (Ctrl+scroll or the zoom controls), with a percentage menu for exact levels.
 - Select and copy text, including selections that span multiple pages.
@@ -159,7 +159,7 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - Print, with all/current-page/custom-range options.
 - Recent documents, remembered across sessions.
 - A night reading mode (inverted/sepia tile filter) that only affects how the page looks on
-  screen — it never modifies the saved file.
+  screen, it never modifies the saved file.
 
 ### Annotations
 
@@ -170,7 +170,7 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - Free text boxes.
 - Every annotation can be selected, moved, resized, restyled (color/opacity/width where
   applicable), and deleted, with full undo/redo.
-- All written as standard PDF annotations — no proprietary markup format.
+- All written as standard PDF annotations, no proprietary markup format.
 
 ### Pages
 
@@ -178,7 +178,7 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - Rotate one or many pages at once.
 - Delete pages, with a confirmation that names how many pages you're about to remove.
 - Insert a blank page at any position.
-- Insert pages from another PDF, optionally a specific page range — this is how merging and
+- Insert pages from another PDF, optionally a specific page range, this is how merging and
   extracting pages work in Rubrica, rather than being separate dedicated features.
 - Existing annotations and form fields survive every page operation.
 
@@ -187,7 +187,7 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - View every field kind in a filled PDF form: text, checkbox, radio, dropdown, and listbox.
 - Fill and save **checkbox** fields, round-tripping correctly through save and reopen.
 - Text, radio, dropdown, and listbox fields are shown correctly but are view-only in this
-  release — attempting to edit one shows a clear "Not saved" indicator rather than silently
+  release, attempting to edit one shows a clear "Not saved" indicator rather than silently
   discarding the change. See Known limitations below.
 - Form *creation* (adding new fields to a PDF) is not supported and not planned.
 
@@ -196,13 +196,13 @@ edit it, save it back where it was, with no server, account, subscription, or te
 - Edit existing text runs in place, reusing the original font whenever possible; a visible badge
   marks the (rare) case where a substitute font had to be used instead.
 - Add new text boxes and images to a page.
-- Deliberately **no paragraph reflow** — editing a run of text does not re-wrap surrounding text,
+- Deliberately **no paragraph reflow**, editing a run of text does not re-wrap surrounding text,
   by design.
 
 ### Redaction
 
 - Two distinct tools, kept separate on purpose:
-  - **Whiteout** draws an opaque shape over content — the underlying content still exists in the
+  - **Whiteout** draws an opaque shape over content, the underlying content still exists in the
     file underneath it.
   - **Redaction** actually removes the underlying text and image objects in the marked area and
     replaces that region with a flattened image, so nothing sensitive can be recovered from the
@@ -214,34 +214,34 @@ edit it, save it back where it was, with no server, account, subscription, or te
 
 ### Windows integration
 
-- NSIS installer (per-user, no administrator prompt) and a portable `.exe` — pick either from
+- NSIS installer (per-user, no administrator prompt) and a portable `.exe`, pick either from
   GitHub Releases.
-- Optional `.pdf` file association, available from "Open with" and Default Apps — Rubrica never
+- Optional `.pdf` file association, available from "Open with" and Default Apps, Rubrica never
   makes itself the default PDF handler without you choosing to.
 - Single-instance behavior: opening another PDF while Rubrica is running adds a tab to the
   existing window instead of launching a second copy.
 - A taskbar Jump List with your recent documents and a "New window" action.
 - Auto-update from GitHub Releases (checked once on startup), signed and verified before
   installing anything. The portable build never checks for updates. **Known limitation:** there's
-  no Settings control yet to turn the startup check off — see "Known limitations" below.
+  no Settings control yet to turn the startup check off, see "Known limitations" below.
 - Crash recovery: an autosave journal can replay unsaved edits after an unexpected shutdown.
 
 ### Known limitations
 
-- **Release-blocking:** real page tiles fail to render in the packaged app — the main viewer
+- **Release-blocking:** real page tiles fail to render in the packaged app, the main viewer
   shows a broken-image icon instead of rendered PDF content. Root cause is unresolved as of this
   entry; see `docs/BACKLOG.md`'s "RELEASE-BLOCKING" section for the full investigation.
-- No Settings control to turn off the startup update check yet — the preference exists and is
+- No Settings control to turn off the startup update check yet, the preference exists and is
   honored the instant something sets it, but nothing in the UI writes it.
 - Only **checkbox** form fields can actually be saved; text/radio/dropdown/listbox fields are
   view-only (a verified upstream limitation in the PDF engine's Rust binding, not a shortcut
   taken in Rubrica's own code).
-- Radio button options show as raw index numbers ("0", "1", ...) instead of their real labels —
+- Radio button options show as raw index numbers ("0", "1", ...) instead of their real labels,
   the underlying library has no public way to read them.
 - Ellipse/line/arrow shape annotations are saved as PDF `Stamp` annotations (visually identical
   in any viewer, but reported as "Stamp" rather than "Circle"/"Line" by a PDF inspector).
 - No support for editing text containing CJK or other non-WinAnsi characters.
-- Free-text annotation font size and color are not saved — free-text always saves at a fixed
+- Free-text annotation font size and color are not saved, free-text always saves at a fixed
   12pt/black.
 - No visual or qualified digital signatures yet (see Post-v1 roadmap in `docs/BACKLOG.md`).
 - The Windows installer is not Authenticode-signed, so SmartScreen shows a first-run warning
