@@ -13,6 +13,10 @@ updates:
       # so minor/major Tauri updates are done by hand, together. Patch updates still flow.
       - dependency-name: "@tauri-apps/*"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # eslint-plugin-react-hooks 7 adds the React Compiler rules (setState in effects, refs read
+      # during render) and flags 28 existing patterns. Stay on 5.x until that migration is done by hand.
+      - dependency-name: "eslint-plugin-react-hooks"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: /src-tauri
