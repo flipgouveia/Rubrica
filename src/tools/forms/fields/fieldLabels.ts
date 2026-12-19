@@ -9,6 +9,7 @@
 // is a documented, deliberate stand-in — a real engine-backed `FormField`
 // that adds a proper name later should replace `humanizeFieldId` at the two
 // call sites below, not extend it.
+import type { TFunction } from "i18next";
 import type { FormField } from "../../../ipc/bindings";
 
 export function humanizeFieldId(id: string): string {
@@ -16,8 +17,8 @@ export function humanizeFieldId(id: string): string {
   return humanized.length > 0 ? humanized : id;
 }
 
-/** Loosely-typed on purpose: accepts react-i18next's `t` without importing its full generic overload set. */
-type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
+/** Any namespace-bound `t` from react-i18next (i18next 27 made `TFunction` too strict for a hand-rolled signature). */
+type TranslateFn = TFunction<string | string[]>;
 
 /** Builds the field's accessible name, appending required/read-only state so screen readers announce both. */
 export function buildFieldAriaLabel(t: TranslateFn, field: FormField): string {
